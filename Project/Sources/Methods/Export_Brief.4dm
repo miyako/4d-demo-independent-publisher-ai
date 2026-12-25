@@ -30,7 +30,7 @@ If (Not($file.exists))
 	return $result
 End if
 $result.success:=True
-$result.path:=$file.platformPath
+$result.path:=$file.path
 $result.message:="Readiness brief exported: "+$fileName
 LogActivity($ms; "Export"; "Readiness brief exported as "+$fileName+".")
 return $result

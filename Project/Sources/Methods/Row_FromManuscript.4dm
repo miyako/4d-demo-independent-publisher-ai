@@ -37,8 +37,10 @@ End if
 var $status : Text:="Editing"
 If ($m.releaseReady)
 	$status:="Release ready"
-Else If ($open>0)
-	$status:="Gate: "+String($open)+" required open"
+Else
+	If ($open>0)
+		$status:="Gate: "+String($open)+" required open"
+	End if
 End if
 var $target : Text:=""
 If ($m.targetDate#Null)

@@ -1,6 +1,6 @@
 // EscapeHTML -- make user-entered text safe for the local HTML readiness brief.
 #DECLARE($text : Text) -> $out : Text
-$out:=Replace($text; "&"; "&amp;")
-$out:=Replace($out; "<"; "&lt;")
-$out:=Replace($out; ">"; "&gt;")
-$out:=Replace($out; """"; "&quot;")
+$out:=Replace string($text; "&"; "&amp;")
+$out:=Replace string($out; "<"; "&lt;")
+$out:=Replace string($out; ">"; "&gt;")
+$out:=Replace string($out; "\""; "&quot;")

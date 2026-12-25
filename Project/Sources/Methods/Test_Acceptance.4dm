@@ -16,13 +16,13 @@ Try
 Catch
 	$errors.push("Seed threw an error.")
 End try
-If (ds.Manuscripts.getCount()<>5)
+If (ds.Manuscripts.all().length # 5)
 	$errors.push("Expected 5 seeded manuscripts, found "+String(ds.Manuscripts.getCount()))
 End if
-If (ds.ChecklistTasks.getCount()<>18)
+If (ds.ChecklistTasks.all().length # 18)
 	$errors.push("Expected 18 seeded checklist tasks, found "+String(ds.ChecklistTasks.getCount()))
 End if
-If (ds.Stages.getCount()<>5)
+If (ds.Stages.all().length # 5)
 	$errors.push("Expected 5 seeded stages, found "+String(ds.Stages.getCount()))
 End if
 // 1. Agitate the gate: The Salt Harvest is in Proof with one required proof task open.
@@ -141,7 +141,7 @@ End if
 If (SeedIfNeeded())
 	$errors.push("SeedIfNeeded returned True on a second call.")
 End if
-If (ds.Manuscripts.getCount()<>5)
+If (ds.Manuscripts.all().length # 5)
 	$errors.push("Seed duplicated manuscripts; count is "+String(ds.Manuscripts.getCount()))
 End if
 var $report : Object:=New object( \

@@ -1,170 +1,166 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
 <base name="EditorialConstellation" uuid="B0000000000000000000000000000001" collation_locale="en-gb">
-  <schema name="DEFAULT_SCHEMA"/>
-  <table name="Stages" uuid="A0010000000000000000000000000000" id="1">
-    <field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="code" uuid="F0010002000000000000000000000000" type="10" limiting_length="20" not_null="true" id="2"/>
-    <field name="stageName" uuid="F0010003000000000000000000000000" type="10" limiting_length="60" not_null="true" id="3"/>
-    <field name="position" uuid="F0010004000000000000000000000000" type="4" not_null="true" id="4"/>
-    <field name="accent" uuid="F0010005000000000000000000000000" type="10" limiting_length="16" id="5"/>
-    <field name="gateNote" uuid="F0010006000000000000000000000000" type="10" limiting_length="255" id="6"/>
-    <primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
-  </table>
-  <table name="Manuscripts" uuid="A0020000000000000000000000000000" id="2">
-    <field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="title" uuid="F0020002000000000000000000000000" type="10" limiting_length="140" not_null="true" id="2"/>
-    <field name="authorName" uuid="F0020003000000000000000000000000" type="10" limiting_length="80" id="3"/>
-    <field name="genre" uuid="F0020004000000000000000000000000" type="10" limiting_length="60" id="4"/>
-    <field name="stageID" uuid="F0020005000000000000000000000000" type="4" id="5"/>
-    <field name="wordCount" uuid="F0020006000000000000000000000000" type="4" id="6"/>
-    <field name="targetDate" uuid="F0020007000000000000000000000000" type="8" id="7"/>
-    <field name="synopsis" uuid="F0020008000000000000000000000000" type="14" id="8"/>
-    <field name="releaseReady" uuid="F0020009000000000000000000000000" type="1" id="9"/>
-    <field name="readyOn" uuid="F0020010000000000000000000000000" type="8" id="10"/>
-    <field name="seedKey" uuid="F0020011000000000000000000000000" type="10" limiting_length="40" id="11"/>
-    <primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
-  </table>
-  <table name="ChecklistTasks" uuid="A0030000000000000000000000000000" id="3">
-    <field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="manuscriptID" uuid="F0030002000000000000000000000000" type="4" id="2"/>
-    <field name="taskTitle" uuid="F0030003000000000000000000000000" type="10" limiting_length="140" not_null="true" id="3"/>
-    <field name="taskKind" uuid="F0030004000000000000000000000000" type="10" limiting_length="30" id="4"/>
-    <field name="isRequired" uuid="F0030005000000000000000000000000" type="1" id="5"/>
-    <field name="isDone" uuid="F0030006000000000000000000000000" type="1" id="6"/>
-    <field name="position" uuid="F0030007000000000000000000000000" type="4" id="7"/>
-    <field name="completedOn" uuid="F0030008000000000000000000000000" type="8" id="8"/>
-    <field name="note" uuid="F0030009000000000000000000000000" type="14" id="9"/>
-    <primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
-  </table>
-  <table name="EditingRounds" uuid="A0040000000000000000000000000000" id="4">
-    <field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="manuscriptID" uuid="F0040002000000000000000000000000" type="4" id="2"/>
-    <field name="roundNo" uuid="F0040003000000000000000000000000" type="4" id="3"/>
-    <field name="editorName" uuid="F0040004000000000000000000000000" type="10" limiting_length="80" id="4"/>
-    <field name="openedOn" uuid="F0040005000000000000000000000000" type="8" id="5"/>
-    <field name="closedOn" uuid="F0040006000000000000000000000000" type="8" id="6"/>
-    <field name="outcome" uuid="F0040007000000000000000000000000" type="10" limiting_length="50" id="7"/>
-    <field name="summary" uuid="F0040008000000000000000000000000" type="14" id="8"/>
-    <primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
-  </table>
-  <table name="ActivityLog" uuid="A0050000000000000000000000000000" id="5">
-    <field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="manuscriptID" uuid="F0050002000000000000000000000000" type="4" id="2"/>
-    <field name="eventOn" uuid="F0050003000000000000000000000000" type="8" id="3"/>
-    <field name="eventKind" uuid="F0050004000000000000000000000000" type="10" limiting_length="30" id="4"/>
-    <field name="message" uuid="F0050005000000000000000000000000" type="10" limiting_length="255" id="5"/>
-    <primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
-  </table>
-  <table name="Preferences" uuid="A0060000000000000000000000000000" id="6">
-    <field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="prefKey" uuid="F0060002000000000000000000000000" type="10" limiting_length="60" not_null="true" id="2"/>
-    <field name="prefValue" uuid="F0060003000000000000000000000000" type="14" id="3"/>
-    <primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
-  </table>
-  <relation name_Nto1="manuscript" name_1toN="tasks" uuid="D0010000000000000000000000000000"
-    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0030002000000000000000000000000" name="manuscriptID">
-        <table_ref uuid="A0030000000000000000000000000000" name="ChecklistTasks"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0040002000000000000000000000000" name="manuscriptID">
-        <table_ref uuid="A0040000000000000000000000000000" name="EditingRounds"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="manuscript" name_1toN="rounds" uuid="D0020000000000000000000000000000"
-    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0040002000000000000000000000000" name="manuscriptID">
-        <table_ref uuid="A0040000000000000000000000000000" name="EditingRounds"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0040002000000000000000000000000" name="manuscriptID">
-        <table_ref uuid="A0040000000000000000000000000000" name="EditingRounds"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="manuscript" name_1toN="activityLog" uuid="D0030000000000000000000000000000"
-    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0050002000000000000000000000000" name="manuscriptID">
-        <table_ref uuid="A0050000000000000000000000000000" name="ActivityLog"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0040002000000000000000000000000" name="manuscriptID">
-        <table_ref uuid="A0040000000000000000000000000000" name="EditingRounds"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="stage" name_1toN="manuscripts" uuid="D0040000000000000000000000000000"
-    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0020005000000000000000000000000" name="stageID">
-        <table_ref uuid="A0020000000000000000000000000000" name="Manuscripts"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0010001000000000000000000000000" name="ID">
-        <table_ref uuid="A0010000000000000000000000000000" name="Stages"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <index kind="regular" unique_keys="true" uuid="C0000001000000000000000000000000" type="7">
-    <field_ref uuid="F0010001000000000000000000000000" name="ID">
-      <table_ref uuid="A0010000000000000000000000000000" name="Stages"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0000002000000000000000000000000" type="7">
-    <field_ref uuid="F0020001000000000000000000000000" name="ID">
-      <table_ref uuid="A0020000000000000000000000000000" name="Manuscripts"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0000003000000000000000000000000" type="7">
-    <field_ref uuid="F0030001000000000000000000000000" name="ID">
-      <table_ref uuid="A0030000000000000000000000000000" name="ChecklistTasks"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0000004000000000000000000000000" type="7">
-    <field_ref uuid="F0040001000000000000000000000000" name="ID">
-      <table_ref uuid="A0040000000000000000000000000000" name="EditingRounds"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0000005000000000000000000000000" type="7">
-    <field_ref uuid="F0050001000000000000000000000000" name="ID">
-      <table_ref uuid="A0050000000000000000000000000000" name="ActivityLog"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0000006000000000000000000000000" type="7">
-    <field_ref uuid="F0060001000000000000000000000000" name="ID">
-      <table_ref uuid="A0060000000000000000000000000000" name="Preferences"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0000007000000000000000000000000" type="3">
-    <field_ref uuid="F0020005000000000000000000000000" name="stageID">
-      <table_ref uuid="A0020000000000000000000000000000" name="Manuscripts"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0000008000000000000000000000000" type="3">
-    <field_ref uuid="F0030002000000000000000000000000" name="manuscriptID">
-      <table_ref uuid="A0030000000000000000000000000000" name="ChecklistTasks"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0000009000000000000000000000000" type="3">
-    <field_ref uuid="F0040002000000000000000000000000" name="manuscriptID">
-      <table_ref uuid="A0040000000000000000000000000000" name="EditingRounds"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0000010000000000000000000000000" type="3">
-    <field_ref uuid="F0050002000000000000000000000000" name="manuscriptID">
-      <table_ref uuid="A0050000000000000000000000000000" name="ActivityLog"/>
-    </field_ref>
-  </index>
-  <base_extra>
-    <journal_file journal_file_enabled="true"/>
-  </base_extra>
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Stages" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="code" uuid="F0010002000000000000000000000000" type="10" limiting_length="20" not_null="true" id="2"/>
+		<field name="stageName" uuid="F0010003000000000000000000000000" type="10" limiting_length="60" not_null="true" id="3"/>
+		<field name="position" uuid="F0010004000000000000000000000000" type="4" not_null="true" id="4"/>
+		<field name="accent" uuid="F0010005000000000000000000000000" type="10" limiting_length="16" id="5"/>
+		<field name="gateNote" uuid="F0010006000000000000000000000000" type="10" limiting_length="255" id="6"/>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+	</table>
+	<table name="Manuscripts" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="title" uuid="F0020002000000000000000000000000" type="10" limiting_length="140" not_null="true" id="2"/>
+		<field name="authorName" uuid="F0020003000000000000000000000000" type="10" limiting_length="80" id="3"/>
+		<field name="genre" uuid="F0020004000000000000000000000000" type="10" limiting_length="60" id="4"/>
+		<field name="stageID" uuid="F0020005000000000000000000000000" type="4" id="5"/>
+		<field name="wordCount" uuid="F0020006000000000000000000000000" type="4" id="6"/>
+		<field name="targetDate" uuid="F0020007000000000000000000000000" type="8" id="7"/>
+		<field name="synopsis" uuid="F0020008000000000000000000000000" type="14" id="8"/>
+		<field name="releaseReady" uuid="F0020009000000000000000000000000" type="1" id="9"/>
+		<field name="readyOn" uuid="F0020010000000000000000000000000" type="8" id="10"/>
+		<field name="seedKey" uuid="F0020011000000000000000000000000" type="10" limiting_length="40" id="11"/>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+	</table>
+	<table name="ChecklistTasks" uuid="A0030000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="manuscriptID" uuid="F0030002000000000000000000000000" type="4" id="2"/>
+		<field name="taskTitle" uuid="F0030003000000000000000000000000" type="10" limiting_length="140" not_null="true" id="3"/>
+		<field name="taskKind" uuid="F0030004000000000000000000000000" type="10" limiting_length="30" id="4"/>
+		<field name="isRequired" uuid="F0030005000000000000000000000000" type="1" id="5"/>
+		<field name="isDone" uuid="F0030006000000000000000000000000" type="1" id="6"/>
+		<field name="position" uuid="F0030007000000000000000000000000" type="4" id="7"/>
+		<field name="completedOn" uuid="F0030008000000000000000000000000" type="8" id="8"/>
+		<field name="note" uuid="F0030009000000000000000000000000" type="14" id="9"/>
+		<primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+	</table>
+	<table name="EditingRounds" uuid="A0040000000000000000000000000000" id="4">
+		<field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="manuscriptID" uuid="F0040002000000000000000000000000" type="4" id="2"/>
+		<field name="roundNo" uuid="F0040003000000000000000000000000" type="4" id="3"/>
+		<field name="editorName" uuid="F0040004000000000000000000000000" type="10" limiting_length="80" id="4"/>
+		<field name="openedOn" uuid="F0040005000000000000000000000000" type="8" id="5"/>
+		<field name="closedOn" uuid="F0040006000000000000000000000000" type="8" id="6"/>
+		<field name="outcome" uuid="F0040007000000000000000000000000" type="10" limiting_length="50" id="7"/>
+		<field name="summary" uuid="F0040008000000000000000000000000" type="14" id="8"/>
+		<primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
+	</table>
+	<table name="ActivityLog" uuid="A0050000000000000000000000000000" id="5">
+		<field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="manuscriptID" uuid="F0050002000000000000000000000000" type="4" id="2"/>
+		<field name="eventOn" uuid="F0050003000000000000000000000000" type="8" id="3"/>
+		<field name="eventKind" uuid="F0050004000000000000000000000000" type="10" limiting_length="30" id="4"/>
+		<field name="message" uuid="F0050005000000000000000000000000" type="10" limiting_length="255" id="5"/>
+		<primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
+	</table>
+	<table name="Preferences" uuid="A0060000000000000000000000000000" id="6">
+		<field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="prefKey" uuid="F0060002000000000000000000000000" type="10" limiting_length="60" not_null="true" id="2"/>
+		<field name="prefValue" uuid="F0060003000000000000000000000000" type="14" id="3"/>
+		<primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
+	</table>
+	<relation uuid="D0010000000000000000000000000000" name_Nto1="manuscript" name_1toN="tasks" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0030002000000000000000000000000" name="manuscriptID">
+				<table_ref uuid="A0030000000000000000000000000000" name="ChecklistTasks"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Manuscripts"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0020000000000000000000000000000" name_Nto1="manuscript" name_1toN="rounds" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0040002000000000000000000000000" name="manuscriptID">
+				<table_ref uuid="A0040000000000000000000000000000" name="EditingRounds"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Manuscripts"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0030000000000000000000000000000" name_Nto1="manuscript" name_1toN="activityLog" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0050002000000000000000000000000" name="manuscriptID">
+				<table_ref uuid="A0050000000000000000000000000000" name="ActivityLog"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Manuscripts"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0040000000000000000000000000000" name_Nto1="stage" name_1toN="manuscripts" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0020005000000000000000000000000" name="stageID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Manuscripts"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Stages"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0000001000000000000000000000000" type="7">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="Stages"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0000002000000000000000000000000" type="7">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Manuscripts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0000003000000000000000000000000" type="7">
+		<field_ref uuid="F0030001000000000000000000000000" name="ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="ChecklistTasks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0000004000000000000000000000000" type="7">
+		<field_ref uuid="F0040001000000000000000000000000" name="ID">
+			<table_ref uuid="A0040000000000000000000000000000" name="EditingRounds"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0000005000000000000000000000000" type="7">
+		<field_ref uuid="F0050001000000000000000000000000" name="ID">
+			<table_ref uuid="A0050000000000000000000000000000" name="ActivityLog"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0000006000000000000000000000000" type="7">
+		<field_ref uuid="F0060001000000000000000000000000" name="ID">
+			<table_ref uuid="A0060000000000000000000000000000" name="Preferences"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0000007000000000000000000000000" type="3">
+		<field_ref uuid="F0020005000000000000000000000000" name="stageID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Manuscripts"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0000008000000000000000000000000" type="3">
+		<field_ref uuid="F0030002000000000000000000000000" name="manuscriptID">
+			<table_ref uuid="A0030000000000000000000000000000" name="ChecklistTasks"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0000009000000000000000000000000" type="3">
+		<field_ref uuid="F0040002000000000000000000000000" name="manuscriptID">
+			<table_ref uuid="A0040000000000000000000000000000" name="EditingRounds"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0000010000000000000000000000000" type="3">
+		<field_ref uuid="F0050002000000000000000000000000" name="manuscriptID">
+			<table_ref uuid="A0050000000000000000000000000000" name="ActivityLog"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="true"/>
+	</base_extra>
 </base>

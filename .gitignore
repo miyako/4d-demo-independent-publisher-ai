@@ -28,3 +28,6 @@ Resources/*.lproj/syntax*.json
 # Runtime exports and validation scratch
 /Exports/
 /Evidence/runtime/
+/tools/4dform/
+
+/compile.json

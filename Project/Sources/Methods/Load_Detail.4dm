@@ -77,14 +77,16 @@ If ($m.releaseReady)
 	$form.gateHeadline:="Released"
 	$form.detailStatus:="RELEASE READY"
 	$form.gateText:="This manuscript passed the release gate"+((($m.readyOn#Null) ? " on "+String($m.readyOn; "yyyy-MM-dd") : ""))+". Its checklist is locked."
-Else If ($gate.allowed)
-	$form.gateHeadline:="Gate clear"
-	$form.detailStatus:="READY TO RELEASE"
-	$form.gateText:="Every required proof gate is clear. Mark the manuscript release-ready to stamp the release."
 Else
-	$form.gateHeadline:="Release gated"
-	$form.detailStatus:="NOT READY"
-	$form.gateText:=$gate.summary
+	If ($gate.allowed)
+		$form.gateHeadline:="Gate clear"
+		$form.detailStatus:="READY TO RELEASE"
+		$form.gateText:="Every required proof gate is clear. Mark the manuscript release-ready to stamp the release."
+	Else
+		$form.gateHeadline:="Release gated"
+		$form.detailStatus:="NOT READY"
+		$form.gateText:=$gate.summary
+	End if
 End if
 // Keep the selected checklist row across reloads by task ID.
 If ($form.selectedTaskID=Null)
