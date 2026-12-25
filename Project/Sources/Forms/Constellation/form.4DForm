@@ -1,0 +1,717 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1400,
+	"windowMinHeight": 820,
+	"windowMaxWidth": 1400,
+	"windowMaxHeight": 820,
+	"width": 1400,
+	"height": 820,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad",
+		"onClick",
+		"onSelectionChange"
+	],
+	"windowTitle": "Editorial Constellation",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bgStars": {
+					"type": "picture",
+					"left": 0,
+					"top": 0,
+					"width": 1400,
+					"height": 820,
+					"picture": "/RESOURCES/Images/constellation.svg",
+					"pictureFormat": "scaled"
+				},
+				"headerRule": {
+					"type": "rectangle",
+					"left": 24,
+					"top": 86,
+					"width": 1352,
+					"height": 1,
+					"fill": "#2A3855",
+					"stroke": "transparent"
+				},
+				"brand": {
+					"type": "text",
+					"text": "EDITORIAL CONSTELLATION",
+					"left": 28,
+					"top": 14,
+					"width": 720,
+					"height": 34,
+					"stroke": "#D8B36A",
+					"fontFamily": "Georgia",
+					"fontSize": 26,
+					"fontWeight": "bold"
+				},
+				"tagline": {
+					"type": "text",
+					"text": "Manuscripts in orbit between intake and release",
+					"left": 30,
+					"top": 52,
+					"width": 720,
+					"height": 20,
+					"stroke": "#93A0BA",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
+				"summary": {
+					"type": "input",
+					"dataSource": "Form.summaryText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 640,
+					"top": 22,
+					"width": 700,
+					"height": 20,
+					"stroke": "#93A0BA",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"textAlign": "right"
+				},
+				"tourNote": {
+					"type": "text",
+					"text": "New here? Start the guided tour.",
+					"left": 640,
+					"top": 50,
+					"width": 300,
+					"height": 16,
+					"stroke": "#93A0BA",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"textAlign": "right"
+				},
+				"btnTour": {
+					"type": "button",
+					"text": "Guided tour",
+					"left": 1262,
+					"top": 48,
+					"width": 104,
+					"height": 26,
+					"style": "regular",
+					"stroke": "#1D2433",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnNew": {
+					"type": "button",
+					"text": "New submission",
+					"left": 1136,
+					"top": 48,
+					"width": 120,
+					"height": 26,
+					"style": "regular",
+					"stroke": "#1D2433",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"events": [
+						"onClick"
+					]
+				},
+				"leftPanel": {
+					"type": "rectangle",
+					"left": 24,
+					"top": 100,
+					"width": 660,
+					"height": 640,
+					"fill": "#111B2E",
+					"stroke": "#243150",
+					"borderRadius": 10,
+					"strokeWidth": 1
+				},
+				"constellationKicker": {
+					"type": "text",
+					"text": "THE CONSTELLATION",
+					"left": 44,
+					"top": 116,
+					"width": 320,
+					"height": 16,
+					"stroke": "#D8B36A",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 10,
+					"fontWeight": "bold"
+				},
+				"constellationHint": {
+					"type": "text",
+					"text": "Grouped by editorial stage. Select a manuscript to open its brief.",
+					"left": 44,
+					"top": 134,
+					"width": 610,
+					"height": 16,
+					"stroke": "#93A0BA",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11
+				},
+				"lbManuscripts": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.manuscripts",
+					"currentItemSource": "Form.selected",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "30px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "colTitle",
+							"dataSource": "This.title",
+							"width": 250,
+							"minWidth": 150,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colTitleHdr",
+								"text": "MANUSCRIPT"
+							}
+						},
+						{
+							"name": "colAuthor",
+							"dataSource": "This.author",
+							"width": 146,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colAuthorHdr",
+								"text": "AUTHOR"
+							}
+						},
+						{
+							"name": "colStage",
+							"dataSource": "This.stageName",
+							"width": 130,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colStageHdr",
+								"text": "STAGE"
+							}
+						},
+						{
+							"name": "colStatus",
+							"dataSource": "This.statusText",
+							"width": 110,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colStatusHdr",
+								"text": "GATE"
+							}
+						}
+					],
+					"events": [
+						"onSelectionChange"
+					],
+					"left": 44,
+					"top": 162,
+					"width": 624,
+					"height": 546
+				},
+				"constellationFooter": {
+					"type": "text",
+					"text": "Rows marked “Gate” still have required tasks open. Released manuscripts are locked.",
+					"left": 44,
+					"top": 716,
+					"width": 620,
+					"height": 16,
+					"stroke": "#93A0BA",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 10
+				},
+				"briefPaper": {
+					"type": "rectangle",
+					"left": 700,
+					"top": 100,
+					"width": 676,
+					"height": 640,
+					"fill": "#F6F1E6",
+					"stroke": "transparent",
+					"borderRadius": 10
+				},
+				"briefKicker": {
+					"type": "text",
+					"text": "EDITORIAL BRIEF",
+					"left": 728,
+					"top": 116,
+					"width": 300,
+					"height": 14,
+					"stroke": "#5C5342",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 9,
+					"fontWeight": "bold"
+				},
+				"detailTitle": {
+					"type": "input",
+					"dataSource": "Form.detailTitle",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 728,
+					"top": 132,
+					"width": 620,
+					"height": 34,
+					"stroke": "#1D2433",
+					"fontFamily": "Georgia",
+					"fontSize": 24,
+					"fontWeight": "bold"
+				},
+				"detailAuthor": {
+					"type": "input",
+					"dataSource": "Form.detailAuthor",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 728,
+					"top": 170,
+					"width": 250,
+					"height": 18,
+					"stroke": "#5C5342",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12
+				},
+				"detailGenre": {
+					"type": "input",
+					"dataSource": "Form.detailGenre",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 728,
+					"top": 190,
+					"width": 250,
+					"height": 16,
+					"stroke": "#5C5342",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11
+				},
+				"detailStage": {
+					"type": "input",
+					"dataSource": "Form.detailStage",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 1000,
+					"top": 170,
+					"width": 348,
+					"height": 18,
+					"stroke": "#1D2433",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"fontWeight": "bold",
+					"textAlign": "right"
+				},
+				"detailWords": {
+					"type": "input",
+					"dataSource": "Form.detailWords",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 900,
+					"top": 190,
+					"width": 140,
+					"height": 16,
+					"stroke": "#5C5342",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 10,
+					"textAlign": "right"
+				},
+				"detailTarget": {
+					"type": "input",
+					"dataSource": "Form.detailTarget",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 1050,
+					"top": 190,
+					"width": 140,
+					"height": 16,
+					"stroke": "#5C5342",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 10,
+					"textAlign": "right"
+				},
+				"detailStamp": {
+					"type": "input",
+					"dataSource": "Form.detailStamp",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 1000,
+					"top": 208,
+					"width": 348,
+					"height": 16,
+					"stroke": "#8A6B2F",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"textAlign": "right"
+				},
+				"synopsisKicker": {
+					"type": "text",
+					"text": "SYNOPSIS",
+					"left": 728,
+					"top": 236,
+					"width": 200,
+					"height": 14,
+					"stroke": "#5C5342",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 9,
+					"fontWeight": "bold"
+				},
+				"detailSynopsis": {
+					"type": "input",
+					"dataSource": "Form.detailSynopsis",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 728,
+					"top": 252,
+					"width": 620,
+					"height": 56,
+					"stroke": "#1D2433",
+					"fontFamily": "Georgia",
+					"fontSize": 13,
+					"fontStyle": "italic",
+					"multiline": true,
+					"wordwrap": true
+				},
+				"checklistKicker": {
+					"type": "text",
+					"text": "WORKING CHECKLIST",
+					"left": 728,
+					"top": 316,
+					"width": 300,
+					"height": 14,
+					"stroke": "#5C5342",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 9,
+					"fontWeight": "bold"
+				},
+				"lbTasks": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.tasks",
+					"currentItemSource": "Form.selectedTask",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "colTask",
+							"dataSource": "This.title",
+							"width": 290,
+							"minWidth": 170,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colTaskHdr",
+								"text": "TASK"
+							}
+						},
+						{
+							"name": "colKind",
+							"dataSource": "This.kindText",
+							"width": 76,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colKindHdr",
+								"text": "KIND"
+							}
+						},
+						{
+							"name": "colRequired",
+							"dataSource": "This.requiredText",
+							"width": 88,
+							"minWidth": 68,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colRequiredHdr",
+								"text": "REQUIRED"
+							}
+						},
+						{
+							"name": "colTaskStatus",
+							"dataSource": "This.statusText",
+							"width": 70,
+							"minWidth": 56,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colTaskStatusHdr",
+								"text": "STATUS"
+							}
+						}
+					],
+					"events": [
+						"onSelectionChange"
+					],
+					"left": 728,
+					"top": 334,
+					"width": 620,
+					"height": 146
+				},
+				"roundsKicker": {
+					"type": "text",
+					"text": "EDITING ROUNDS",
+					"left": 728,
+					"top": 492,
+					"width": 300,
+					"height": 14,
+					"stroke": "#5C5342",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 9,
+					"fontWeight": "bold"
+				},
+				"lbRounds": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.rounds",
+					"currentItemSource": "Form.selectedRound",
+					"selectionMode": "single",
+					"resizingMode": "legacy",
+					"rowHeight": "26px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "colRound",
+							"dataSource": "This.roundText",
+							"width": 70,
+							"minWidth": 56,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colRoundHdr",
+								"text": "ROUND"
+							}
+						},
+						{
+							"name": "colEditor",
+							"dataSource": "This.editorText",
+							"width": 140,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colEditorHdr",
+								"text": "EDITOR"
+							}
+						},
+						{
+							"name": "colClosed",
+							"dataSource": "This.closedText",
+							"width": 86,
+							"minWidth": 70,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colClosedHdr",
+								"text": "CLOSED"
+							}
+						},
+						{
+							"name": "colOutcome",
+							"dataSource": "This.outcomeText",
+							"width": 130,
+							"minWidth": 90,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colOutcomeHdr",
+								"text": "OUTCOME"
+							}
+						},
+						{
+							"name": "colSummary",
+							"dataSource": "This.summaryText",
+							"width": 180,
+							"minWidth": 120,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "colSummaryHdr",
+								"text": "SUMMARY"
+							}
+						}
+					],
+					"left": 728,
+					"top": 510,
+					"width": 620,
+					"height": 58
+				},
+				"gatePanel": {
+					"type": "rectangle",
+					"left": 728,
+					"top": 578,
+					"width": 620,
+					"height": 70,
+					"fill": "#EFE7D8",
+					"stroke": "transparent",
+					"borderRadius": 8
+				},
+				"gateHeadline": {
+					"type": "input",
+					"dataSource": "Form.gateHeadline",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 742,
+					"top": 584,
+					"width": 300,
+					"height": 18,
+					"stroke": "#1D2433",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 12,
+					"fontWeight": "bold"
+				},
+				"gateText": {
+					"type": "input",
+					"dataSource": "Form.gateText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 742,
+					"top": 604,
+					"width": 592,
+					"height": 40,
+					"stroke": "#1D2433",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"multiline": true,
+					"wordwrap": true
+				},
+				"btnComplete": {
+					"type": "button",
+					"text": "Complete task",
+					"left": 728,
+					"top": 660,
+					"width": 128,
+					"height": 28,
+					"style": "regular",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnReopen": {
+					"type": "button",
+					"text": "Reopen task",
+					"left": 864,
+					"top": 660,
+					"width": 112,
+					"height": 28,
+					"style": "regular",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnAdvance": {
+					"type": "button",
+					"text": "Advance stage",
+					"left": 984,
+					"top": 660,
+					"width": 124,
+					"height": 28,
+					"style": "regular",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnRelease": {
+					"type": "button",
+					"text": "Mark release-ready",
+					"left": 1116,
+					"top": 660,
+					"width": 144,
+					"height": 28,
+					"style": "regular",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnExport": {
+					"type": "button",
+					"text": "Export brief",
+					"left": 1268,
+					"top": 660,
+					"width": 80,
+					"height": 28,
+					"style": "regular",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"events": [
+						"onClick"
+					]
+				},
+				"statusMessage": {
+					"type": "input",
+					"dataSource": "Form.statusMessage",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 728,
+					"top": 698,
+					"width": 620,
+					"height": 34,
+					"stroke": "#5C5342",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 11,
+					"multiline": true,
+					"wordwrap": true
+				}
+			}
+		}
+	]
+}

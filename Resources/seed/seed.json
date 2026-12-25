@@ -1,0 +1,129 @@
+{
+  "seedVersion": 1,
+  "stages": [
+    { "code": "Intake", "name": "Intake", "position": 1, "accent": "#7FB3D5", "gateNote": "A submission has arrived. Sign the agreement and log the manuscript." },
+    { "code": "Developmental", "name": "Developmental edit", "position": 2, "accent": "#B79CE8", "gateNote": "Work with the author on structure, voice and scope before line editing begins." },
+    { "code": "Copyedit", "name": "Copyedit", "position": 3, "accent": "#F2B66D", "gateNote": "Tighten the prose and resolve every author query." },
+    { "code": "Proof", "name": "Proof", "position": 4, "accent": "#F28C8C", "gateNote": "Read the typeset pages and close every required proof task before release." },
+    { "code": "Release", "name": "Release", "position": 5, "accent": "#7EE0B0", "gateNote": "Released. Archive the final readiness brief with the release record." }
+  ],
+  "manuscripts": [
+    {
+      "key": "salt",
+      "title": "The Salt Harvest",
+      "author": "Mara Oyelaran",
+      "genre": "Literary fiction",
+      "stage": "Proof",
+      "wordCount": 98400,
+      "targetOffsetDays": 12,
+      "synopsis": "A tidal marsh family reckons with the century-old ledger that kept their salt beds alive, in a novel about inheritance and the price of keeping a place.",
+      "releaseReady": false,
+      "tasks": [
+        { "title": "Line edit signed off by the author", "kind": "Edit", "required": true, "done": true, "note": "Second reading complete; author approved all 214 queries." },
+        { "title": "Permissions for the marsh photographs cleared", "kind": "Rights", "required": true, "done": true, "note": "Two estate licences filed with the contract." },
+        { "title": "Cover proof approved", "kind": "Production", "required": true, "done": true, "note": "Spot-gloss cover approved by the author and sales." },
+        { "title": "Proofread final pages against the typeset PDF", "kind": "Proof", "required": true, "done": false, "note": "Outstanding: read the final signatures and log every correction." },
+        { "title": "Verify ISBN and imprint block", "kind": "Production", "required": false, "done": false, "note": "Nice-to-have before the metadata upload." }
+      ],
+      "rounds": [
+        { "roundNo": 1, "editor": "Ines Kovač", "openedOffset": -86, "closedOffset": -70, "outcome": "Revision requested", "summary": "Structural edit letter on the ledger chapters and the ending." },
+        { "roundNo": 2, "editor": "Theo Achterberg", "openedOffset": -41, "closedOffset": -27, "outcome": "Copyedit complete", "summary": "Style sheet applied; 214 author queries resolved." },
+        { "roundNo": 3, "editor": "Ines Kovač", "openedOffset": -9, "closedOffset": -4, "outcome": "Proof corrections logged", "summary": "First proof pass returned; final pages now in proofreading." }
+      ],
+      "activity": [
+        { "offset": -4, "kind": "Stage", "message": "Moved to Proof after the first typeset pass." },
+        { "offset": -27, "kind": "Round", "message": "Copyedit round closed." }
+      ]
+    },
+    {
+      "key": "lantern",
+      "title": "The Lantern Census",
+      "author": "Ezra Lindqvist",
+      "genre": "Historical mystery",
+      "stage": "Copyedit",
+      "wordCount": 76150,
+      "targetOffsetDays": 34,
+      "synopsis": "A census taker in a harbour town finds that the same lantern has been counted twice in every household for forty years.",
+      "releaseReady": false,
+      "tasks": [
+        { "title": "Developmental edit letter accepted", "kind": "Edit", "required": true, "done": true, "note": "Author accepted the restructure of chapters 4 to 9." },
+        { "title": "Copyedit full manuscript", "kind": "Edit", "required": true, "done": true, "note": "Compounded changes accepted; style sheet complete." },
+        { "title": "Resolve author query on chapter 7", "kind": "Query", "required": false, "done": false, "note": "Author is checking the historical date of the harbour fire." },
+        { "title": "Typesetter brief prepared", "kind": "Production", "required": false, "done": false, "note": "Share the style sheet and map notes with typesetting." }
+      ],
+      "rounds": [
+        { "roundNo": 1, "editor": "Ines Kovač", "openedOffset": -70, "closedOffset": -48, "outcome": "Revision complete", "summary": "Three timeline threads braided into one chapter sequence." },
+        { "roundNo": 2, "editor": "Theo Achterberg", "openedOffset": -20, "closedOffset": -8, "outcome": "Copyedit complete", "summary": "Line edit complete; ready for a proof read." }
+      ],
+      "activity": [
+        { "offset": -8, "kind": "Round", "message": "Copyedit round closed; ready to advance to Proof." }
+      ]
+    },
+    {
+      "key": "quiet",
+      "title": "Mapping the Quiet",
+      "author": "Noor Haddad",
+      "genre": "Essays",
+      "stage": "Developmental",
+      "wordCount": 42300,
+      "targetOffsetDays": 70,
+      "synopsis": "Twelve essays on silence in the modern city, from night buses to hospital corridors.",
+      "releaseReady": false,
+      "tasks": [
+        { "title": "Structural edit letter delivered", "kind": "Edit", "required": true, "done": false, "note": "Draft the letter after the second author call." },
+        { "title": "Verify permissions for three epigraphs", "kind": "Rights", "required": true, "done": false, "note": "Poetry quotations need written clearance." },
+        { "title": "Author biography received", "kind": "Admin", "required": false, "done": true, "note": "Short biography and portrait on file." }
+      ],
+      "rounds": [
+        { "roundNo": 1, "editor": "Ines Kovač", "openedOffset": -12, "closedOffset": null, "outcome": "In progress", "summary": "First developmental read; notes on essay ordering." }
+      ],
+      "activity": [
+        { "offset": -12, "kind": "Stage", "message": "Entered developmental edit." }
+      ]
+    },
+    {
+      "key": "orbit",
+      "title": "Orbit of Small Things",
+      "author": "Lucien Farrow",
+      "genre": "Poetry",
+      "stage": "Intake",
+      "wordCount": 9100,
+      "targetOffsetDays": 96,
+      "synopsis": "A short collection of poems about household objects that outlive their owners.",
+      "releaseReady": false,
+      "tasks": [
+        { "title": "Manuscript file received", "kind": "Admin", "required": true, "done": true, "note": "Single PDF and editable document both received." },
+        { "title": "Submission agreement signed", "kind": "Rights", "required": true, "done": false, "note": "Send the standard short-form agreement." },
+        { "title": "Editorial read and recommendation", "kind": "Edit", "required": true, "done": false, "note": "Two readers assigned." }
+      ],
+      "rounds": [],
+      "activity": [
+        { "offset": -2, "kind": "Intake", "message": "Submission received from the author." }
+      ]
+    },
+    {
+      "key": "glasshouse",
+      "title": "The Glasshouse Almanac",
+      "author": "Sidan Zhang",
+      "genre": "Garden writing",
+      "stage": "Release",
+      "wordCount": 55800,
+      "targetOffsetDays": -4,
+      "synopsis": "A year in a Victorian glasshouse, told month by month through the plants that survived its coldest winter.",
+      "releaseReady": true,
+      "readyOnOffset": -3,
+      "tasks": [
+        { "title": "Line edit signed off by the author", "kind": "Edit", "required": true, "done": true, "note": "Final text approved." },
+        { "title": "Proofread final pages against the typeset PDF", "kind": "Proof", "required": true, "done": true, "note": "All signatures returned clean." },
+        { "title": "ISBN and imprint block verified", "kind": "Production", "required": true, "done": true, "note": "Metadata matches the release sheet." }
+      ],
+      "rounds": [
+        { "roundNo": 1, "editor": "Theo Achterberg", "openedOffset": -120, "closedOffset": -100, "outcome": "Copyedit complete", "summary": "Style sheet applied across the twelve month chapters." },
+        { "roundNo": 2, "editor": "Ines Kovač", "openedOffset": -30, "closedOffset": -24, "outcome": "Proof clean", "summary": "Proof corrections completed; release brief exported." }
+      ],
+      "activity": [
+        { "offset": -3, "kind": "Release", "message": "Marked release-ready and readiness brief archived." }
+      ]
+    }
+  ]
+}

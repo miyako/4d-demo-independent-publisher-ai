@@ -1,0 +1,163 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 500,
+	"windowMinHeight": 420,
+	"windowMaxWidth": 500,
+	"windowMaxHeight": 420,
+	"width": 500,
+	"height": 420,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad",
+		"onClick"
+	],
+	"windowTitle": "Guided tour",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bgStars": {
+					"type": "picture",
+					"left": 0,
+					"top": 0,
+					"width": 500,
+					"height": 420,
+					"picture": "/RESOURCES/Images/constellation.svg",
+					"pictureFormat": "scaled"
+				},
+				"panel": {
+					"type": "rectangle",
+					"left": 20,
+					"top": 20,
+					"width": 460,
+					"height": 380,
+					"fill": "#111B2E",
+					"stroke": "#243150",
+					"borderRadius": 12,
+					"strokeWidth": 1
+				},
+				"kicker": {
+					"type": "text",
+					"text": "GUIDED TOUR  ·  EDITORIAL CONSTELLATION",
+					"left": 44,
+					"top": 38,
+					"width": 400,
+					"height": 16,
+					"stroke": "#D8B36A",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 9,
+					"fontWeight": "bold"
+				},
+				"stepTitle": {
+					"type": "input",
+					"dataSource": "Form.stepTitle",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 44,
+					"top": 64,
+					"width": 412,
+					"height": 52,
+					"stroke": "#EDE9DF",
+					"fontFamily": "Georgia",
+					"fontSize": 20,
+					"fontWeight": "bold",
+					"multiline": true,
+					"wordwrap": true
+				},
+				"stepBody": {
+					"type": "input",
+					"dataSource": "Form.stepBody",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 44,
+					"top": 126,
+					"width": 412,
+					"height": 190,
+					"stroke": "#93A0BA",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 13,
+					"multiline": true,
+					"wordwrap": true
+				},
+				"stepLabel": {
+					"type": "input",
+					"dataSource": "Form.stepLabel",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"left": 44,
+					"top": 328,
+					"width": 200,
+					"height": 16,
+					"stroke": "#93A0BA",
+					"fontFamily": "Helvetica Neue",
+					"fontSize": 10
+				},
+				"btnTourBack": {
+					"type": "button",
+					"text": "Back",
+					"left": 44,
+					"top": 358,
+					"width": 88,
+					"height": 28,
+					"style": "regular",
+					"stroke": "#1D2433",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnTourSkip": {
+					"type": "button",
+					"text": "Skip tour",
+					"left": 140,
+					"top": 358,
+					"width": 104,
+					"height": 28,
+					"style": "regular",
+					"stroke": "#1D2433",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnTourNext": {
+					"type": "button",
+					"text": "Next",
+					"left": 372,
+					"top": 358,
+					"width": 84,
+					"height": 28,
+					"style": "regular",
+					"stroke": "#1D2433",
+					"fontSize": 12,
+					"fontFamily": "Helvetica Neue",
+					"defaultButton": true,
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	]
+}
